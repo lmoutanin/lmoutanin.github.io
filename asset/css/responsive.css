@@ -1,0 +1,410 @@
+/* ========================================
+   MEDIA QUERIES POUR TABLETTES (768px - 1024px)
+   ======================================== */
+
+@media (max-width: 1024px) {
+  /* Ajustement des marges principales */
+  header,
+  main,
+  footer {
+    margin: 10px 15px;
+  }
+
+  /* Navigation */
+  nav ul li a {
+    padding-left: 15px;
+    font-size: 0.9em;
+  }
+
+  /* Page d'accueil - Layout parent */
+  .parent {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .div3 img {
+    height: 250px;
+    margin: 20px auto;
+    display: block;
+  }
+
+  /* Projets - Grid sur 2 colonnes */
+  .home-projet-current {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin: 15px;
+  }
+
+  /* Profil - About page */
+  .profil-t {
+    flex-direction: column;
+    gap: 30px;
+  }
+
+  .profil-enfant-1 img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  /* Informations profil */
+  .profil-a {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .profil-info-div {
+    flex: 1 1 45%;
+    min-width: 200px;
+  }
+
+  /* Tech Stack */
+  .stack-content {
+    padding: 20px;
+    gap: 15px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .stack-content img {
+    height: 40px;
+  }
+
+  /* Parcours - Resume */
+  #resume .row {
+    gap: 30px;
+  }
+
+  #resume .col-lg-6 {
+    gap: 15px;
+  }
+}
+
+/* ========================================
+   MEDIA QUERIES POUR MOBILES (< 768px)
+   ======================================== */
+
+@media (max-width: 768px) {
+  /* Réduction des marges et padding */
+  header,
+  main,
+  footer {
+    margin: 10px;
+    padding: 10px;
+  }
+
+  /* Typographie */
+  h1 {
+    font-size: 1.5em;
+  }
+
+  h2 {
+    font-size: 1.3em;
+  }
+
+  h3 {
+    font-size: 1.1em;
+  }
+
+  p {
+    font-size: 0.95em;
+  }
+
+  /* Navigation - Menu burger recommandé */
+  nav {
+    margin: 15px;
+  }
+
+  nav ul {
+    flex-direction: column;
+  }
+
+  nav ul li {
+    width: 100%;
+    text-align: center;
+    border-bottom: 1px solid #2c2c2c;
+  }
+
+  nav ul li a {
+    padding: 10px;
+    float: none;
+  }
+
+  /* Page d'accueil */
+  .profil {
+    padding: 20px;
+  }
+
+  .profil-div1 h1 {
+    font-size: 1.8em;
+    text-align: center;
+  }
+
+  .profil-div2 p {
+    text-align: justify;
+    font-size: 0.9em;
+  }
+
+  .div3 img {
+    height: 200px;
+    margin: 15px auto;
+  }
+
+  /* Boutons */
+  .profil-button {
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+  }
+
+  .profil-button button {
+    width: 100%;
+  }
+
+  /* Projets - 1 colonne sur mobile */
+  .home-projet-current {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    margin: 10px;
+  }
+
+  .card {
+    width: 100% !important;
+    max-width: 100%;
+  }
+
+  .div1-home-projet-current,
+  .div2-home-projet-current,
+  .div3-home-projet-current {
+    width: 100%;
+  }
+
+  /* Section MES RÉALISATIONS */
+  .div2 {
+    margin: 20px 10px;
+    padding: 15px;
+  }
+
+  /* About Page - Profil */
+  .profil-t {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .profil-enfant-1 {
+    justify-content: center;
+  }
+
+  .profil-enfant-1 img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  .profil-enfant-2-content p {
+    text-align: justify;
+    font-size: 0.9em;
+  }
+
+  /* Informations profil - Colonne unique */
+  .profil-a {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .profil-info-div {
+    width: 100%;
+  }
+
+  /* Tech Stack */
+  .stack {
+    padding: 20px;
+    margin: 20px 10px;
+  }
+
+  .stack-content {
+    padding: 15px 10px;
+    gap: 10px;
+    justify-content: space-around;
+  }
+
+  .stack-content img {
+    height: 35px;
+  }
+
+  /* Parcours - Resume */
+  #resume {
+    padding: 20px 10px;
+    margin: 20px 10px;
+  }
+
+  #resume .row {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  #resume .col-lg-6 {
+    gap: 15px;
+  }
+
+  #resume .bg-dark {
+    padding: 15px !important;
+  }
+
+  #resume h4 {
+    font-size: 1em;
+  }
+
+  #resume h5 {
+    font-size: 0.85em;
+  }
+
+  /* Footer */
+  footer hr {
+    margin: 0 10% 10px 10%;
+  }
+
+  footer ul {
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  /* Scrollbar plus fine sur mobile */
+  main::-webkit-scrollbar {
+    width: 4px;
+  }
+}
+
+/* ========================================
+   MEDIA QUERIES POUR PETITS MOBILES (< 480px)
+   ======================================== */
+
+@media (max-width: 480px) {
+  /* Ajustements supplémentaires pour très petits écrans */
+
+  h1 {
+    font-size: 1.3em;
+  }
+
+  h2 {
+    font-size: 1.1em;
+  }
+
+  .profil-div1 h1 {
+    font-size: 1.5em;
+  }
+
+  .div3 img {
+    height: 150px;
+  }
+
+  /* Cartes de projets */
+  .card {
+    padding: 10px;
+  }
+
+  .card-title {
+    font-size: 1em;
+  }
+
+  .card p {
+    font-size: 0.85em;
+  }
+
+  /* Tech Stack - 2 colonnes sur très petit écran */
+  .stack-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(40px, 1fr));
+    gap: 15px;
+  }
+
+  .stack-content img {
+    height: 30px;
+    margin: 0 auto;
+  }
+
+  /* Boutons plus petits */
+  .btn {
+    font-size: 0.9em;
+    padding: 8px 15px;
+  }
+
+  /* Resume cards */
+  #resume .bg-dark {
+    padding: 12px !important;
+  }
+
+  #resume h4 {
+    font-size: 0.95em;
+  }
+
+  #resume p {
+    font-size: 0.85em;
+  }
+}
+
+/* ========================================
+   AMÉLIORATIONS GÉNÉRALES RESPONSIVE
+   ======================================== */
+
+/* Images responsive par défaut */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Overflow pour les conteneurs */
+.profil,
+.stack,
+.div2,
+#resume {
+  overflow-x: hidden;
+}
+
+/* Touch-friendly : augmentation des zones cliquables */
+@media (max-width: 768px) {
+  a,
+  button,
+  .btn {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .card {
+    min-height: auto;
+  }
+}
+
+/* Empêcher le zoom sur les inputs (iOS) */
+@media (max-width: 768px) {
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
+
+/* Amélioration de la lisibilité sur mobile */
+@media (max-width: 768px) {
+  body {
+    -webkit-text-size-adjust: 100%;
+    -ms-text-size-adjust: 100%;
+  }
+}
+
+/* Optimisation des transitions sur mobile */
+@media (max-width: 768px) {
+  * {
+    transition-duration: 0.2s !important;
+  }
+}
+
+/* Cacher les effets hover complexes sur tactile */
+@media (hover: none) {
+  .stack-content img:hover,
+  #resume .bg-dark:hover {
+    transform: none;
+    box-shadow: none;
+  }
+}
