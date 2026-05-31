@@ -1,0 +1,1 @@
+import{j as t}from"./index-8c236e67.js";const n=({eyebrow:e,title:s,centered:a=!1,className:c=""})=>t.jsxs("div",{className:`mb-12 ${a?"text-center":""} ${c}`,children:[e&&t.jsx("p",{className:"text-accent-purple text-sm font-medium mb-2 uppercase tracking-widest",children:e}),t.jsx("h1",{className:"text-4xl font-bold gradient-text",children:s})]});export{n as S};

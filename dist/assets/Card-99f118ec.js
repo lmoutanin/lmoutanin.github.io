@@ -1,0 +1,1 @@
+import{j as a}from"./index-8c236e67.js";const s=({children:r,hover:o=!0,className:e=""})=>a.jsx("div",{className:`bg-bg-card border border-white/10 rounded-xl p-6 transition-all duration-300 ${o?"hover:border-accent-purple/40 hover:shadow-glow hover:-translate-y-1":""} ${e}`,children:r});export{s as C};

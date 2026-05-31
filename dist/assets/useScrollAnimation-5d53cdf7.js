@@ -1,0 +1,1 @@
+import{r as t}from"./index-8c236e67.js";const f=(n=.1)=>{const s=t.useRef(null),[o,c]=t.useState(!1);return t.useEffect(()=>{const e=s.current;if(!e)return;const r=new IntersectionObserver(([i])=>{i.isIntersecting&&(c(!0),r.unobserve(e))},{threshold:n});return r.observe(e),()=>r.disconnect()},[n]),{ref:s,inView:o}};export{f as u};
