@@ -19,7 +19,7 @@ const Loader = () => (
 )
 
 const App = () => (
-  <BrowserRouter basename="/T-ENT-500-REU_luc-moutanin">
+  <BrowserRouter>
     <Navbar />
     <Suspense fallback={<Loader />}>
       <Routes>
