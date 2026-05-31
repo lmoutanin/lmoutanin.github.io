@@ -1,0 +1,431 @@
+[
+  {
+    "id": "chronis-dark-continent",
+    "slug": "chronis-dark-continent",
+    "title": "Chronis: Dark Continent",
+    "catchphrase": "RPG 2D tactique au tour par tour en Java",
+    "description": "RPG 2D en vue de dessus développé en Java avec libGDX, appliquant rigoureusement les principes de la programmation orientée objet. Le joueur affronte trois Monarques à travers un système de combat tactique au tour par tour, sur une progression de 20 niveaux et deux fins alternatives selon ses choix.",
+    "descriptionLong": "Chronis: Dark Continent est un RPG 2D structuré autour d'une architecture en couches claire : moteur de combat au tour par tour piloté par une machine à états, système d'entités extensible par héritage (GameObjects → Entity → Player / Monster), et gestion d'inventaire avec craft. Le rendu repose sur libGDX avec un double système de caméras (monde + HUD) pour découpler le rendu gameplay du rendu interface. Le combat se déroule sur une arène 15×10 tuiles avec gestion des points d'action (PA) et de mouvement (PM), minuterie de tour, sorts animés (13 emplacements par entité, projectiles à phases découplées) et IA ennemie à pathfinding glouton. ~3 300 lignes réparties sur 42 classes, documentées par Javadoc complet.",
+    "thumbnail": "assets/projects/2d-game/logo.svg",
+    "screenshots": [],
+    "technologies": ["Java 8", "libGDX", "LWJGL3", "Gradle", "Tiled", "gdx-ai"],
+    "category": ["jeu", "desktop"],
+    "difficulty": 5,
+    "mastery": 80,
+    "duration": "Projet Epitech",
+    "team": 2,
+    "github": null,
+    "demo": null,
+    "pdf": "assets/projects/2d-game/chronis-presentation.pdf",
+    "pdfExtra": "assets/projects/2d-game/classe-uml.pdf",
+    "context": "epitech",
+    "status": "terminé",
+    "date": "2025-01",
+    "highlights": [
+      "Combat tactique au tour par tour : arène 15×10, gestion PA/PM, minuterie de tour avec passage automatique",
+      "Système de sorts animé : 13 emplacements par entité, projectiles à phases mouvement / impact / résolution découplées via callbacks",
+      "IA ennemie : pathfinding glouton (distance de Manhattan) avec détection de collisions et sélection d'attaque selon la portée",
+      "Progression niveaux 1 à 20, déblocage de sorts/équipements, calcul dynamique des stats avec bonus empilés",
+      "Inventaire et craft : stockage HashMap (lookups O(1)), empilement automatique, validation de recette",
+      "Deux fins narratives selon les choix du joueur"
+    ],
+    "learned": [
+      "Application concrète des design patterns (Manager, State, Template Method, Registry, Value Object, Callback)",
+      "Conversion entre coordonnées écran, monde et grille de tuiles pour la gestion des inputs",
+      "Découplage animation / logique pour éviter la double application des dégâts",
+      "Architecture OOP en couches sur un projet de ~3 300 lignes / 42 classes"
+    ],
+    "approach": "J'ai conçu une architecture orientée objet en couches autour d'une hiérarchie d'entités extensible par héritage (GameObjects → Entity → Player / Monster) et d'un moteur de combat piloté par une machine à états. J'ai mis en place un double système de caméras libGDX pour séparer proprement le rendu du monde de celui du HUD, et un pipeline de conversion entre coordonnées écran, monde et grille de tuiles pour traduire chaque clic en action de jeu. Pour les sorts, j'ai découplé l'animation de la logique via un système de callbacks à phases (vol → impact → résolution), avec un verrou applicatif garantissant qu'un dégât n'est appliqué qu'une seule fois. J'ai choisi de recalculer les statistiques systématiquement à partir des valeurs de base pour empiler les bonus d'équipement de façon déterministe, et de stocker l'inventaire en HashMap pour des accès en O(1). L'IA ennemie repose sur un pathfinding glouton en distance de Manhattan couplé à une sélection d'attaque fondée sur la portée.",
+    "demonstrates": [
+      "Maîtrise de la programmation orientée objet et des design patterns sur un projet de ~3 300 lignes / 42 classes",
+      "Conception d'un moteur de jeu temps réel avec libGDX (rendu, caméras, gestion des inputs)",
+      "Capacité à modéliser des systèmes complexes : combat tactique, sorts animés, IA, inventaire",
+      "Rigueur de documentation avec une Javadoc complète sur l'ensemble du code"
+    ]
+  },
+  {
+    "id": "job-board",
+    "slug": "job-board",
+    "title": "Job Board",
+    "catchphrase": "Plateforme de recrutement full-stack conteneurisée",
+    "description": "Plateforme de recrutement en ligne (projet Epitech T-WEB-501) permettant aux entreprises de publier des offres et aux candidats d'y postuler. Architecture deux serveurs distincts — API REST et frontend SSR — entièrement conteneurisée avec Docker, authentification JWT et contrôle d'accès par rôle.",
+    "descriptionLong": "L'application expose une API REST complète (CRUD sur toutes les ressources) consommée à la fois par le frontend SSR côté serveur et par des scripts client-side via un endpoint /config.js qui injecte dynamiquement l'URL de l'API et les données de session dans le navigateur. Trois rôles (individual, business, admin) structurent l'accès, avec un middleware de vérification JWT sur chaque route protégée. Backend et frontend sont déployés comme deux services indépendants dans Docker Compose (API port 4000, frontend port 3000), avec PostgreSQL 16 et Adminer.",
+    "thumbnail": "assets/projects/job-board/logo.png",
+    "screenshots": [],
+    "technologies": ["Node.js", "Express 5", "PostgreSQL", "EJS", "JWT", "Docker"],
+    "category": ["web", "fullstack"],
+    "difficulty": 4,
+    "mastery": 82,
+    "duration": "Projet Epitech",
+    "team": 2,
+    "github": null,
+    "demo": null,
+    "context": "epitech",
+    "status": "terminé",
+    "date": "2025-02",
+    "highlights": [
+      "Inscription différenciée candidat / entreprise avec profils adaptés",
+      "Publication d'offres et tableau de bord recruteur pour gérer les candidatures reçues",
+      "Candidature en ligne (un clic pour les connectés, formulaire complet sinon)",
+      "Authentification JWT avec cookie httpOnly et token stocké en base pour révocation au logout",
+      "Panneau d'administration et navigation contextuelle adaptée au rôle",
+      "Factory createRoutes() auto-enregistrant les 5 endpoints REST par ressource"
+    ],
+    "learned": [
+      "Architecture deux serveurs communiquant via le réseau Docker interne",
+      "Gestion de session côté client sans exposer le token httpOnly (endpoint /config.js dynamique)",
+      "Contrôle d'accès granulaire (RBAC) via middleware authorizeRoles",
+      "Cohabitation ESM / CommonJS dans une même API Express"
+    ],
+    "approach": "J'ai conçu une architecture à deux serveurs indépendants — une API REST et un frontend SSR — orchestrés par Docker Compose et communiquant via le réseau Docker interne, tout en exposant l'API au navigateur. Pour partager l'état de session côté client sans jamais exposer le token httpOnly, j'ai implémenté un endpoint /config.js généré dynamiquement qui injecte l'URL de l'API et les données de session non sensibles dans le navigateur. J'ai sécurisé l'authentification avec des JWT stockés en cookie httpOnly et persistés en base pour permettre leur révocation au logout, et j'ai structuré l'accès autour de trois rôles via un middleware authorizeRoles. J'ai factorisé la déclaration des routes avec une factory createRoutes() qui enregistre automatiquement les cinq endpoints REST de chaque ressource.",
+    "demonstrates": [
+      "Conception d'une architecture web full-stack distribuée et conteneurisée",
+      "Maîtrise de l'authentification JWT et du contrôle d'accès par rôle (RBAC)",
+      "Sécurisation des sessions côté client sans exposer de secret",
+      "Industrialisation du code via une factory de routes REST réutilisable"
+    ]
+  },
+  {
+    "id": "my-marvin",
+    "slug": "my-marvin",
+    "title": "My_Marvin",
+    "catchphrase": "Configuration Jenkins 100% as Code",
+    "description": "Projet DevOps Epitech (T-DOP-502) : configurer une instance Jenkins complète entièrement via du code (Configuration as Code), sans jamais toucher à l'interface graphique. Gestion des utilisateurs, rôles, permissions et pipelines CI/CD, le tout déclaratif, versionné et testable automatiquement.",
+    "descriptionLong": "Mise en place d'une configuration Jenkins reproductible à 100% via deux fichiers : my_marvin.yml (JCasC — configuration globale en YAML) et job_dsl.groovy (définition programmatique des jobs via Job DSL). Quatre utilisateurs et quatre rôles RBAC (admin, gorilla, ape, assist) avec permissions granulaires selon le principe du moindre privilège, credentials injectés par variables d'environnement (zéro secret versionné). Les jobs incluent clone-repository, un job SEED générant dynamiquement de nouveaux jobs, et des pipelines de build C/C++ en 4 étapes (make fclean → make → make tests_run → make clean).",
+    "thumbnail": "assets/projects/my-marvin/logo.png",
+    "screenshots": [],
+    "technologies": ["Jenkins", "JCasC", "Groovy", "YAML", "Docker", "RBAC"],
+    "category": ["devops", "ci-cd"],
+    "difficulty": 4,
+    "mastery": 78,
+    "duration": "Projet Epitech",
+    "team": 1,
+    "github": null,
+    "demo": null,
+    "context": "epitech",
+    "status": "terminé",
+    "date": "2025-03",
+    "highlights": [
+      "Instance Jenkins entièrement reproductible via deux fichiers (JCasC + Job DSL)",
+      "4 rôles RBAC à permissions granulaires (principe du moindre privilège)",
+      "Credentials injectés par variables d'environnement, aucun secret versionné",
+      "Job SEED générant dynamiquement de nouveaux jobs Jenkins à partir de paramètres",
+      "Pipelines de build C/C++ en 4 étapes avec nettoyage automatique du workspace",
+      "Évaluation 100% automatisée : Marvin évalue Marvin"
+    ],
+    "learned": [
+      "Paradigme Infrastructure as Code appliqué à la CI/CD",
+      "API Job DSL Groovy pour la génération programmatique de jobs",
+      "Sécurité des credentials via variables d'environnement",
+      "Gestion restreinte des plugins (toute dépendance superflue fait échouer l'évaluation)"
+    ],
+    "approach": "J'ai décrit l'intégralité de l'instance Jenkins en code via deux fichiers : my_marvin.yml en JCasC pour la configuration globale et job_dsl.groovy pour la génération programmatique des jobs. J'ai modélisé quatre rôles RBAC en appliquant le principe du moindre privilège, en n'attribuant à chacun que les permissions strictement nécessaires. J'ai injecté tous les credentials par variables d'environnement afin de ne versionner aucun secret, et j'ai construit un job SEED capable de générer dynamiquement de nouveaux jobs à partir de paramètres. Les pipelines de build C/C++ enchaînent quatre étapes avec nettoyage automatique du workspace, et j'ai maintenu un ensemble de plugins minimal pour garder l'instance reproductible et conforme à l'évaluation automatisée.",
+    "demonstrates": [
+      "Maîtrise du paradigme Infrastructure as Code appliqué à la CI/CD",
+      "Conception d'un contrôle d'accès RBAC granulaire respectant le moindre privilège",
+      "Gestion sécurisée des secrets et des credentials",
+      "Automatisation de la génération de jobs via l'API Job DSL Groovy"
+    ]
+  },
+  {
+    "id": "popeye",
+    "slug": "popeye",
+    "title": "Popeye",
+    "catchphrase": "Containerisation d'une app web multi-services",
+    "description": "Projet DevOps Epitech (T-DOP-501) : containeriser et orchestrer une application web de vote composée de 5 services interconnectés (Flask, Node.js, Java, Redis, PostgreSQL). Maîtrise de Docker et Docker Compose, du frontend à la base de données persistante, en passant par une file de messages et un worker asynchrone.",
+    "descriptionLong": "Infrastructure Docker complète : 3 Dockerfiles sur mesure (Poll en Flask, Result en Node.js, Worker en Java), un compose.yml orchestrant les 5 conteneurs, et une architecture réseau en 3 tiers isolés (poll-tier, result-tier, back-tier) pour sécuriser les communications inter-services. Le flux : Vote → Poll (Flask) → Redis queue → Worker (Java) → PostgreSQL → Result (Node.js). Le Worker Java utilise un build multi-stage (Maven puis JRE Alpine) pour une image de production minimale. Un volume nommé db-data assure la persistance des votes.",
+    "thumbnail": "assets/projects/popeye/logo.png",
+    "screenshots": [],
+    "technologies": ["Docker", "Docker Compose", "Flask", "Node.js", "Java", "Redis", "PostgreSQL"],
+    "category": ["devops", "microservices"],
+    "difficulty": 3,
+    "mastery": 80,
+    "duration": "Projet Epitech",
+    "team": 1,
+    "github": null,
+    "demo": null,
+    "context": "epitech",
+    "status": "terminé",
+    "date": "2025-02",
+    "highlights": [
+      "5 services orchestrés par un seul compose.yml, démarrables en une commande",
+      "Build multi-stage Java (Maven → JRE Alpine) pour une image finale ultra-légère",
+      "3 réseaux isolés appliquant le principe du moindre privilège entre services",
+      "Volume nommé db-data pour la persistance des votes au redémarrage",
+      "depends_on + restart: on-failure pour un ordre de démarrage garanti et une résilience",
+      "Secrets via .env exclu du versionnage, images versionnées explicitement (pas de latest)"
+    ],
+    "learned": [
+      "Multi-stage build pour séparer compilation et exécution",
+      "Segmentation réseau Docker (topologie à tiers isolés)",
+      "Gestion des dépendances de démarrage entre conteneurs",
+      "Persistance des données via volumes nommés"
+    ],
+    "approach": "J'ai containerisé une application de vote à cinq services en écrivant trois Dockerfiles sur mesure et un compose.yml orchestrant l'ensemble, démarrable en une seule commande. J'ai conçu une topologie réseau à trois tiers isolés (poll-tier, result-tier, back-tier) pour qu'aucun service n'accède à plus que ce dont il a besoin, appliquant le principe du moindre privilège. J'ai optimisé l'image du worker Java avec un build multi-stage (compilation Maven puis exécution sur JRE Alpine) afin de réduire fortement sa taille de production. J'ai garanti l'ordre de démarrage et la résilience via depends_on et restart: on-failure, assuré la persistance des votes avec un volume nommé, et versionné explicitement les images en gérant les secrets par un fichier .env exclu du dépôt.",
+    "demonstrates": [
+      "Maîtrise de Docker et Docker Compose sur une architecture microservices complète",
+      "Conception d'une segmentation réseau sécurisée entre services",
+      "Optimisation d'images via build multi-stage",
+      "Gestion de la persistance des données et des dépendances de démarrage"
+    ]
+  },
+  {
+    "id": "wavel",
+    "slug": "wavel",
+    "title": "Wavel",
+    "catchphrase": "Chat temps réel — backend Rust, desktop Electron",
+    "description": "Application de messagerie instantanée complète inspirée de Discord, développée en plusieurs phases lors d'un projet Epitech. Backend haute performance en Rust (Axum + Tokio), frontend Next.js 14 réactif, application desktop Electron distribuable. Le projet simule des conditions de startup : délais serrés, équipe, présentation investisseurs.",
+    "descriptionLong": "Plateforme full-stack en trois phases : (1) RTC — fondations : serveurs, canaux, rôles hiérarchiques Owner/Admin/Member, messagerie temps réel WebSocket, API REST ; (2) RTC Strikes Back — professionnalisation : modération (kick, ban permanent/temporaire), messages privés, réactions emoji, i18n FR/EN, CI/CD GitHub Actions ; (3) distribution desktop Electron (Windows NSIS, macOS DMG, Linux AppImage). Le backend Rust gère l'état WebSocket partagé via Arc<RwLock<HashMap>> avec broadcast par room ou unicast. Double base de données : PostgreSQL pour le relationnel, MongoDB pour les messages à fort volume avec réactions imbriquées. Déployé sur wavelx.duckdns.org derrière Caddy (reverse proxy TLS).",
+    "thumbnail": "assets/projects/wavel/logo.png",
+    "screenshots": [],
+    "technologies": ["Rust", "Axum", "Next.js 14", "TypeScript", "PostgreSQL", "MongoDB", "Electron", "Docker"],
+    "category": ["web", "fullstack", "desktop"],
+    "difficulty": 5,
+    "mastery": 78,
+    "duration": "Projet Epitech (multi-phases)",
+    "team": 4,
+    "github": null,
+    "demo": null,
+    "context": "epitech",
+    "status": "terminé",
+    "date": "2025-04",
+    "highlights": [
+      "Backend Rust/Axum + Tokio avec état WebSocket partagé via Arc<RwLock<HashMap>>",
+      "Messagerie temps réel : canaux, DM 1:1, indicateur de frappe, réactions emoji, édition/suppression diffusées instantanément",
+      "Modération : kick révocable, bannissement permanent et temporaire avec expiration",
+      "Authentification JWT (HS256) + Argon2, JWT validé directement dans le handshake WebSocket",
+      "Double base PostgreSQL (relationnel) / MongoDB (messages), repository pattern async",
+      "Distribution desktop Electron : installeurs Windows/macOS/Linux générés automatiquement"
+    ],
+    "learned": [
+      "Concurrence asynchrone en Rust : Arc<RwLock<T>> privilégié au Mutex quand les lectures dominent",
+      "Conception d'une frontière SQL/NoSQL en raisonnant sur les patterns d'accès avant le code",
+      "Authentification JWT dans le handshake WebSocket plutôt que via header HTTP",
+      "Internationalisation Next.js App Router et packaging Electron multi-plateformes"
+    ],
+    "approach": "J'ai développé le backend en Rust avec Axum et Tokio, en gérant l'état WebSocket partagé entre tâches via Arc<RwLock<HashMap>> — un choix de RwLock plutôt que de Mutex justifié par la prédominance des lectures — avec broadcast par room et unicast. J'ai conçu une frontière de données SQL/NoSQL en raisonnant sur les patterns d'accès en amont : PostgreSQL pour le relationnel et MongoDB pour les messages à fort volume et leurs réactions imbriquées, le tout derrière un repository pattern asynchrone. J'ai sécurisé l'authentification avec des JWT HS256 et Argon2, en validant le token directement dans le handshake WebSocket dès le premier message. J'ai livré la plateforme en trois phases successives et empaqueté l'application desktop Electron pour Windows, macOS et Linux via une CI/CD GitHub Actions, derrière un reverse proxy Caddy en TLS.",
+    "demonstrates": [
+      "Maîtrise de la programmation concurrente et asynchrone en Rust",
+      "Conception d'une architecture full-stack temps réel WebSocket à grande échelle",
+      "Choix d'architecture de données polyglotte (SQL + NoSQL) fondés sur les patterns d'accès",
+      "Industrialisation : CI/CD, packaging multi-plateformes et déploiement en production"
+    ]
+  },
+  {
+    "id": "hangman",
+    "slug": "hangman",
+    "title": "Hangman",
+    "catchphrase": "Un jeu classique en Python from scratch",
+    "description": "Un jeu Hangman développé en Python, où le joueur doit deviner un mot caché lettre par lettre avant que le pendu ne soit entièrement dessiné. Projet réalisé dans le cadre de la formation Epitech pour maîtriser les fondamentaux du langage Python.",
+    "thumbnail": null,
+    "screenshots": [],
+    "technologies": ["Python"],
+    "category": ["jeu", "scripting"],
+    "difficulty": 2,
+    "mastery": 80,
+    "duration": "1 semaine",
+    "team": 1,
+    "github": "https://github.com/lmoutanin/wading_pool/tree/main/day09",
+    "demo": null,
+    "context": "epitech",
+    "status": "terminé",
+    "date": "2025-01",
+    "highlights": [
+      "Gestion de l'état du jeu avec des structures Python",
+      "Interface en ligne de commande interactive",
+      "Détection des lettres déjà proposées"
+    ],
+    "learned": [
+      "Maîtrise des structures de contrôle Python",
+      "Manipulation de chaînes de caractères"
+    ],
+    "approach": "J'ai modélisé l'état du jeu avec des structures Python adaptées pour suivre le mot caché, les lettres proposées et le nombre d'essais restants. J'ai construit une interface en ligne de commande interactive et implémenté une logique de fin de partie claire ainsi qu'une détection des lettres déjà jouées, en m'appuyant sur la manipulation de chaînes et les structures de contrôle du langage.",
+    "demonstrates": [
+      "Maîtrise des fondamentaux de Python (structures de contrôle, chaînes, état)",
+      "Conception d'une boucle de jeu et d'une logique de validation propre",
+      "Création d'une interface en ligne de commande interactive"
+    ]
+  },
+  {
+    "id": "97car-android",
+    "slug": "97car-android",
+    "title": "97CAR Android",
+    "catchphrase": "Application mobile de gestion pour un garage automobile",
+    "description": "Développement de l'application Android CarSlim pour 97CAR, en ajoutant la gestion des clients et des factures avec Kotlin, Jetpack Compose, et une API REST en PHP. L'application permet aux techniciens de gérer les véhicules et les interventions directement depuis leur smartphone.",
+    "thumbnail": "assets/projects/97car-android/logo.png",
+    "screenshots": [
+      "assets/projects/97car-android/menu.png",
+      "assets/projects/97car-android/client-list.png",
+      "assets/projects/97car-android/client-add.png",
+      "assets/projects/97car-android/client-detail.png",
+      "assets/projects/97car-android/voiture-detail.png",
+      "assets/projects/97car-android/facture-detail.png",
+      "assets/projects/97car-android/diagramme-classe.png",
+      "assets/projects/97car-android/modele-relationnel.png"
+    ],
+    "technologies": ["Kotlin", "Jetpack Compose", "PHP", "REST API"],
+    "category": ["mobile", "Android"],
+    "difficulty": 4,
+    "mastery": 75,
+    "duration": "2 mois",
+    "team": 2,
+    "github": "https://github.com/lmoutanin/97CAR_Android",
+    "demo": null,
+    "context": "bts",
+    "status": "terminé",
+    "date": "2024-05",
+    "highlights": [
+      "Interface moderne avec Jetpack Compose",
+      "Connexion à une API REST PHP pour la persistance des données",
+      "Gestion complète des clients et factures",
+      "Architecture MVVM"
+    ],
+    "learned": [
+      "Développement Android avec Kotlin et Jetpack Compose",
+      "Consommation d'API REST depuis une app mobile",
+      "Architecture MVVM appliquée à Android"
+    ],
+    "approach": "J'ai développé l'application en Kotlin avec Jetpack Compose en suivant une architecture MVVM pour séparer clairement l'interface, la logique de présentation et les données. J'ai construit une couche réseau qui consomme une API REST PHP pour la persistance des clients, des véhicules et des factures, et j'ai conçu des écrans déclaratifs et réactifs couvrant l'ensemble du cycle de gestion (création, consultation, édition, suppression) directement depuis le smartphone des techniciens.",
+    "demonstrates": [
+      "Maîtrise du développement Android moderne en Kotlin et Jetpack Compose",
+      "Application de l'architecture MVVM sur un projet mobile complet",
+      "Intégration d'une application mobile avec une API REST",
+      "Conception d'une interface CRUD complète et ergonomique"
+    ]
+  },
+  {
+    "id": "97car-symfony",
+    "slug": "97car-symfony",
+    "title": "97CAR Symfony",
+    "catchphrase": "Système de gestion de garage web full-stack",
+    "description": "Développement d'un système de gestion complet pour le garage 97CAR en Symfony et PostgreSQL. L'application permet de suivre les véhicules, gérer les propriétaires et améliorer l'efficacité opérationnelle, avec une authentification sécurisée et un dashboard de supervision.",
+    "thumbnail": "assets/projects/97car-symfony/logo.png",
+    "screenshots": [
+      "assets/projects/97car-symfony/client.png",
+      "assets/projects/97car-symfony/voiture.png",
+      "assets/projects/97car-symfony/facture.png",
+      "assets/projects/97car-symfony/reparation.png",
+      "assets/projects/97car-symfony/bdd-relation.png",
+      "assets/projects/97car-symfony/diagramme-classe.png"
+    ],
+    "pdf": "assets/projects/97car-symfony/documentation-technique.pdf",
+    "technologies": ["Symfony", "PHP", "PostgreSQL", "Twig", "Bootstrap"],
+    "category": ["web", "fullstack"],
+    "difficulty": 4,
+    "mastery": 80,
+    "duration": "6 semaines",
+    "team": 1,
+    "github": "https://github.com/lmoutanin/97CAR-Symfony",
+    "demo": null,
+    "context": "bts",
+    "status": "terminé",
+    "date": "2024-06",
+    "highlights": [
+      "Dashboard de supervision complet",
+      "Authentification sécurisée avec Symfony Security",
+      "CRUD véhicules et propriétaires",
+      "Base de données relationnelle PostgreSQL"
+    ],
+    "learned": [
+      "Architecture MVC avec Symfony",
+      "Doctrine ORM et migrations",
+      "Sécurisation d'une application web"
+    ],
+    "approach": "J'ai bâti l'application sur Symfony en suivant l'architecture MVC, en modélisant les relations entre véhicules, propriétaires et interventions avec Doctrine ORM et en versionnant le schéma via les migrations. J'ai sécurisé l'accès avec le composant Symfony Security, conçu un dashboard de supervision centralisant le suivi de l'activité, et implémenté des opérations CRUD complètes sur les entités métier, le tout adossé à une base PostgreSQL relationnelle.",
+    "demonstrates": [
+      "Maîtrise du framework Symfony et de l'architecture MVC",
+      "Modélisation de données relationnelle avec Doctrine ORM et migrations",
+      "Sécurisation d'une application web (authentification et accès)",
+      "Conception d'un back-office métier complet"
+    ]
+  },
+  {
+    "id": "lycee-44",
+    "slug": "lycee-44",
+    "title": "Lycée 44",
+    "catchphrase": "Application web de gestion des absences pour un lycée",
+    "description": "Création d'une application web en Symfony pour le Lycée 44, permettant aux enseignants de signaler les absences des étudiants et aux responsables de consulter un tableau récapitulatif centralisé.",
+    "thumbnail": "assets/projects/lycee-44/logo.png",
+    "screenshots": [
+      "assets/projects/lycee-44/dashboard.png",
+      "assets/projects/lycee-44/absence.png",
+      "assets/projects/lycee-44/classe.png",
+      "assets/projects/lycee-44/etudiant.png",
+      "assets/projects/lycee-44/matiere.png",
+      "assets/projects/lycee-44/bdd.png",
+      "assets/projects/lycee-44/uml.png"
+    ],
+    "technologies": ["Symfony", "PHP", "MySQL", "Twig"],
+    "category": ["web", "éducation"],
+    "difficulty": 3,
+    "mastery": 85,
+    "duration": "4 semaines",
+    "team": 2,
+    "github": "https://github.com/lmoutanin/Lycee44",
+    "demo": null,
+    "context": "bts",
+    "status": "terminé",
+    "date": "2024-03",
+    "highlights": [
+      "Interface enseignants pour saisir les absences",
+      "Dashboard administrateur avec récapitulatif",
+      "Gestion des droits par rôle"
+    ],
+    "learned": [
+      "Gestion des rôles et permissions avec Symfony",
+      "Conception d'interfaces métier fonctionnelles"
+    ],
+    "approach": "J'ai développé l'application en Symfony en concevant un système de droits par rôle qui distingue clairement les enseignants des responsables administratifs. J'ai créé une interface de saisie des absences pour les enseignants et un dashboard administrateur centralisant les récapitulatifs, en m'appuyant sur Twig pour les vues et une base MySQL pour la persistance des données métier.",
+    "demonstrates": [
+      "Conception d'un système de rôles et de permissions avec Symfony",
+      "Développement d'interfaces métier fonctionnelles et ciblées par profil",
+      "Modélisation et gestion de données relationnelles",
+      "Réponse à un besoin métier concret par une application web"
+    ]
+  },
+  {
+    "id": "97car-php",
+    "slug": "97car-php",
+    "title": "97CAR PHP",
+    "catchphrase": "Site web de gestion pour un garage en PHP natif",
+    "description": "Création du site web pour le garage 97CAR en PHP natif avec une architecture MVC. Le projet inclut une gestion des véhicules et une interface de contact pour les clients.",
+    "thumbnail": "assets/projects/97car-php/logo.png",
+    "screenshots": [
+      "assets/projects/97car-php/home.png",
+      "assets/projects/97car-php/connexion.png",
+      "assets/projects/97car-php/client.png",
+      "assets/projects/97car-php/voiture.png",
+      "assets/projects/97car-php/reparation.png",
+      "assets/projects/97car-php/facture.png",
+      "assets/projects/97car-php/bdd.png"
+    ],
+    "technologies": ["PHP", "MySQL", "HTML", "CSS", "JavaScript"],
+    "category": ["web", "fullstack"],
+    "difficulty": 2,
+    "mastery": 90,
+    "duration": "3 semaines",
+    "team": 3,
+    "github": "https://github.com/lmoutanin/97CAR-Php",
+    "demo": null,
+    "context": "bts",
+    "status": "terminé",
+    "date": "2023-11",
+    "highlights": [
+      "Architecture MVC en PHP natif",
+      "Interface de gestion des véhicules",
+      "Formulaire de contact"
+    ],
+    "learned": [
+      "Fondamentaux du PHP côté serveur",
+      "Architecture MVC from scratch",
+      "Travail en équipe avec Git"
+    ],
+    "approach": "J'ai construit le site en PHP natif en implémentant une architecture MVC from scratch, sans framework, pour maîtriser le routage, la séparation des responsabilités et l'accès aux données. J'ai développé une interface de gestion des véhicules et un formulaire de contact côté client, et j'ai organisé le travail d'équipe sur un dépôt Git partagé avec une répartition claire des modules.",
+    "demonstrates": [
+      "Maîtrise des fondamentaux du PHP côté serveur",
+      "Implémentation d'une architecture MVC sans framework",
+      "Collaboration en équipe avec Git sur une base de code commune",
+      "Développement d'une application web fonctionnelle de bout en bout"
+    ]
+  }
+]
